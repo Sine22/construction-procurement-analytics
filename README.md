@@ -24,3 +24,10 @@ With Python 3 and numpy, pandas and matplotlib installed, run `python procuremen
 A reviewer would check the item specification, unit of measure, contract terms and supporting documents before acting. A category-wide baseline is too coarse for production: genuine variation, inflation, supplier mix and changing volumes can create false flags. The synthetic distribution has no missing records or realistic drift.
 
 With approved real data, group comparable items and units, validate data quality and dates, test on later periods, and choose thresholds with users based on review capacity and error costs. Track reviewed outcomes and recalibrate as prices change. Never infer fraud from this score alone.
+## Interactive scenario and animation
+
+Open `index.html` in a modern browser to explore a hypothetical quotation. Select a category and change the price and quantity; the bar chart and spend figures update with browser-side transitions. These are scenarios, not forecasts or observed orders, and use arbitrary units.
+
+The page embeds a snapshot of the four medians and MADs from `outputs/baseline.csv`. If the data generator or its seed changes, update the page's snapshot to match. The score is computed on the unrounded scenario price, while displayed values are rounded. As in the analysis, only a robust z-score strictly greater than 3.5 suggests review.
+
+`procurement-story.mp4` is a pre-rendered 29-second Manim walkthrough of the synthetic results; it does not change when the controls move. The live chart is HTML, CSS and JavaScript. To reproduce the video after generating the outputs, install Manim separately and run `manim -qm procurement_story.py ProcurementStory` from this folder. Rendering was tested with Manim 0.22.1.
