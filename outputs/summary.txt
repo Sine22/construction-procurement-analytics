@@ -1,0 +1,1 @@
+Synthetic holdout: 480 orders; 20 flagged. TP=20, FP=0, FN=10. Precision=100.0%; recall=66.7%. Labels represent injected price spikes only, not actual errors or fraud.\n
